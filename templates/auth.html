@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} | SMW Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="auth-page">
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar auth-top"><a class="brand" href="/"><span class="brand-mark">SMW<span>♪</span></span><span class="brand-copy"><strong>SMW STUDIO</strong><small>SAMPKAL MUSIC WORLD</small></span></a><a class="text-link" href="/">← Back to website</a></header>
+<main class="auth-shell">
+<section class="auth-aside"><div class="eyebrow">SAMPKAL MUSIC WORLD</div><h1>{% if mode == 'admin_login' %}Your studio.<br><span class="gradient-text">Your control.</span>{% else %}Every great musician<br><span class="gradient-text">starts somewhere.</span>{% endif %}</h1><p>{% if mode == 'admin_login' %}A secure workspace for the people who keep SMW Studio running.{% else %}Create your learner account and start exploring the world of music at your own pace.{% endif %}</p><div class="auth-note">♫ <span>Learn. Play. Create.</span></div></section>
+<section class="auth-card">
+<div class="eyebrow">{% if mode == 'admin_login' %}ADMINISTRATOR ACCESS{% elif mode == 'register' %}JOIN THE COMMUNITY{% else %}WELCOME BACK{% endif %}</div>
+<h2>{{ title }}</h2><p class="muted">{% if mode == 'register' %}Your musical journey begins with a free account.{% elif mode == 'admin_login' %}This area is reserved for authorized administrators.{% else %}Sign in to continue learning.{% endif %}</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-list">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<form method="post" class="stack-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if mode == 'register' %}<label>Full name<input name="full_name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Your full name"></label>{% endif %}
+<label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" autocomplete="{% if mode == 'register' %}new-password{% else %}current-password{% endif %}" required minlength="{% if mode == 'register' %}10{% else %}1{% endif %}" placeholder="{% if mode == 'register' %}At least 10 characters{% else %}Enter your password{% endif %}"></label>
+{% if mode == 'register' %}<label>Confirm password<input type="password" name="confirm_password" autocomplete="new-password" required minlength="10" placeholder="Repeat your password"></label>{% endif %}
+<button class="button button-primary form-submit" type="submit">{% if mode == 'register' %}Create free account ↗{% else %}Sign in securely ↗{% endif %}</button>
+</form>
+{% if mode == 'register' %}<p class="form-foot">Already have an account? <a href="/login">Sign in</a></p>{% elif mode == 'login' %}<p class="form-foot">New to SMW Studio? <a href="/register">Create a free account</a></p>{% else %}<p class="form-foot">Learner? <a href="/login">Use learner sign in</a></p>{% endif %}
+</section></main>
+<script>
+const saved=localStorage.getItem('smw-theme');if(saved==='light')document.documentElement.setAttribute('data-theme','light');
+</script>
+</body></html>

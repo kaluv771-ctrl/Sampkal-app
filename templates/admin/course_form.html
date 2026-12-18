@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}{% block title %}Create course{% endblock %}{% block heading %}Create a course{% endblock %}
+{% block content %}<div class="admin-panel course-form-panel"><div class="panel-heading"><div><h2>Course information</h2><p>Start with the basic details. You can add lessons after saving.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="course-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Course title<input name="title" required minlength="3" maxlength="150" placeholder="e.g. Beginner Piano Masterclass"></label>
+<label>Category<input name="category" maxlength="80" placeholder="Piano, Music Theory, Guitar..."></label>
+<label>Description<textarea name="description" rows="5" placeholder="What will students learn in this course?"></textarea></label>
+<div class="form-row"><label>Level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>All levels</option></select></label><label>Access<select name="access" id="courseAccess"><option value="free">Free</option><option value="premium">Premium</option></select></label></div>
+<label id="priceWrap" hidden>Price (₦)<input type="number" name="price" min="1" step="0.01" value="1000"></label>
+<label>Course thumbnail <small>PNG, JPG or WEBP. Recommended landscape image.</small><input type="file" name="thumbnail" accept=".png,.jpg,.jpeg,.webp"></label>
+<label class="check-label"><input type="checkbox" name="is_published"> Publish course immediately</label>
+<div class="form-actions"><a class="admin-secondary" href="{{ url_for('manage_courses') }}">Cancel</a><button class="admin-primary" type="submit">Create course</button></div></form></div>
+<script>const access=document.getElementById('courseAccess'),price=document.getElementById('priceWrap');function updatePrice(){price.hidden=access.value!=='premium';}access.addEventListener('change',updatePrice);updatePrice();</script>{% endblock %}

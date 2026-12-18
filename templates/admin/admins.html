@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}{% block title %}Administrators{% endblock %}{% block heading %}Administrators{% endblock %}
+{% block content %}
+<p class="admin-intro">Create and manage the people who help run SMW Studio. Only the Super Administrator can access this page.</p>
+<div class="admin-panel create-admin-panel"><div class="panel-heading"><div><h2>Create an administrator</h2><p>New administrators receive their own secure sign-in.</p></div><span class="secure-tag">SUPER ADMIN ONLY</span></div>
+<form method="post" class="admin-form-grid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Full name<input name="full_name" required minlength="2" maxlength="100" placeholder="Administrator name"></label>
+<label>Email address<input type="email" name="email" required maxlength="254" placeholder="admin@example.com"></label>
+<label>Temporary password<input type="password" name="password" required minlength="12" placeholder="At least 12 characters"></label>
+<label>Administrative role<select name="admin_role" required><option value="admin">Administrator</option><option value="content_manager">Content Manager</option></select></label>
+<div class="form-action"><button class="button button-primary" type="submit">Create administrator ↗</button></div></form></div>
+<div class="admin-panel"><div class="panel-heading"><div><h2>All administrators</h2><p>{{ admins|length }} account(s) in the system.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for person in admins %}<tr><td><strong>{{ person.full_name }}</strong></td><td>{{ person.email }}</td><td>{{ person.admin_role|replace('_',' ')|title }}</td><td><span class="status {{ 'on' if person.is_active else 'off' }}">{{ 'Active' if person.is_active else 'Inactive' }}</span></td><td>{% if person.id != current_user.id %}<form method="post" action="{{ url_for('toggle_admin',admin_id=person.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="table-action" type="submit">{{ 'Deactivate' if person.is_active else 'Reactivate' }}</button></form>{% else %}<span class="muted">You</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty-state">No administrators yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

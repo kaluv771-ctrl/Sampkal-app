@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}{% block title %}Edit lesson{% endblock %}{% block heading %}Edit lesson{% endblock %}
+{% block content %}<div class="admin-panel course-form-panel"><div class="panel-heading"><div><h2>Lesson details</h2><p>Update lesson content, preview status and uploaded media.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="course-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Lesson title<input name="title" required value="{{ lesson.title }}"></label><label>Lesson content<textarea name="content" rows="7">{{ lesson.content }}</textarea></label>
+<label>Display order<input type="number" name="position" min="1" value="{{ lesson.position }}"></label>
+{% if lesson.media_path %}<p class="current-media">Current attachment: {{ lesson.media_type|title }}</p>{% endif %}
+<label>Replace media <small>Leave empty to keep the current attachment.</small><input type="file" name="media" accept=".mp4,.webm,.mov,.mp3,.wav,.ogg,.m4a,.pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.webp"></label>
+<label class="check-label"><input type="checkbox" name="is_preview" {{ 'checked' if lesson.is_preview else '' }}> Make this lesson a free preview</label>
+<div class="form-actions"><a class="admin-secondary" href="{{ url_for('edit_course',course_id=lesson.course_id) }}">Cancel</a><button class="admin-primary" type="submit">Save lesson</button></div></form></div>{% endblock %}

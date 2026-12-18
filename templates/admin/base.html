@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Admin{% endblock %} | SMW Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='css/admin.css') }}"></head>
+<body class="admin-body">
+<aside class="admin-sidebar"><a class="brand" href="/"><span class="brand-mark">SMW<span>♪</span></span><span class="brand-copy"><strong>SMW STUDIO</strong><small>ADMINISTRATION</small></span></a>
+<div class="side-label">WORKSPACE</div><a class="side-link" href="{{ url_for('admin_dashboard') }}">▦ <span>Overview</span></a>
+<a class="side-link" href="{{ url_for('manage_courses') }}">♫ <span>Courses</span></a>
+{% if current_user.admin_role in ['super_admin','admin'] %}<a class="side-link" href="{{ url_for('manage_admins') if current_user.admin_role == 'super_admin' else url_for('admin_dashboard') }}">♙ <span>Administrators</span></a>{% endif %}
+<a class="side-link" href="/">↗ <span>View public site</span></a>
+<div class="sidebar-bottom"><div class="admin-mini"><span class="admin-avatar">{{ current_user.full_name[:1]|upper }}</span><div><strong>{{ current_user.full_name }}</strong><small>{{ current_user.admin_role|replace('_',' ')|title }}</small></div></div><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="side-link logout-link" type="submit">↪ <span>Sign out</span></button></form></div>
+</aside>
+<main class="admin-main"><header class="admin-top"><div><div class="eyebrow">SAMPKAL MUSIC WORLD / ADMIN</div><h1>{% block heading %}Overview{% endblock %}</h1></div><button class="theme-toggle" id="adminTheme">☼ <span>Toggle theme</span></button></header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-list">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<script>
+const saved=localStorage.getItem('smw-theme');if(saved==='light')document.documentElement.setAttribute('data-theme','light');
+document.getElementById('adminTheme')?.addEventListener('click',()=>{const d=document.documentElement;const t=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',t);localStorage.setItem('smw-theme',t)});
+</script></body></html>

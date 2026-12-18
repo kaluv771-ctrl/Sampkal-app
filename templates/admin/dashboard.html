@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}{% block title %}Overview{% endblock %}{% block heading %}Welcome, {{ current_user.full_name.split(' ')[0] }}{% endblock %}
+{% block content %}
+<p class="admin-intro">Here's a quick overview of your SMW Studio workspace.</p>
+<div class="admin-stats">
+<div class="admin-stat"><span class="stat-icon purple">♫</span><small>Registered learners</small><strong>{{ stats.learners }}</strong></div>
+<div class="admin-stat"><span class="stat-icon cyan">♙</span><small>Active administrators</small><strong>{{ stats.admins }}</strong></div>
+<div class="admin-stat"><span class="stat-icon pink">▤</span><small>Total courses</small><strong>{{ stats.courses }}</strong></div>
+<div class="admin-stat"><span class="stat-icon gold">✦</span><small>Paid courses</small><strong>{{ stats.premium_courses }}</strong></div>
+</div>
+<div class="admin-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Common administration tasks.</p></div></div><div class="quick-actions">
+{% if current_user.admin_role == 'super_admin' %}<a class="quick-card" href="{{ url_for('manage_admins') }}"><span>♙</span><strong>Manage administrators</strong><small>Create and deactivate admin accounts</small><b>↗</b></a>{% endif %}
+<a class="quick-card" href="/"><span>♫</span><strong>Visit public website</strong><small>Preview the learner experience</small><b>↗</b></a>
+<a class="quick-card" href="{{ url_for('manage_courses') }}"><span>▤</span><strong>Manage courses</strong><small>Create, upload, edit and delete courses</small><b>↗</b></a>
+</div></div>
+{% if current_user.admin_role == 'super_admin' %}<div class="admin-panel"><div class="panel-heading"><div><h2>Administrator accounts</h2><p>Recently created admin accounts.</p></div><a class="text-link" href="{{ url_for('manage_admins') }}">Manage all ↗</a></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>{% for person in recent_admins %}<tr><td>{{ person.full_name }}</td><td>{{ person.email }}</td><td>{{ person.admin_role|replace('_',' ')|title }}</td><td><span class="status {{ 'on' if person.is_active else 'off' }}">{{ 'Active' if person.is_active else 'Inactive' }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty-state">No administrator accounts found.</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+{% endblock %}

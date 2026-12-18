@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% block title %}Courses{% endblock %}{% block heading %}Course management{% endblock %}
+{% block content %}
+<div class="course-toolbar"><p class="admin-intro">Create, publish, update and organise your music courses.</p><a class="admin-primary" href="{{ url_for('create_course') }}">＋ Create course</a></div>
+<div class="admin-panel"><div class="panel-heading"><div><h2>All courses</h2><p>{{ courses|length }} course(s) in your catalogue.</p></div></div>
+<div class="course-admin-grid">
+{% for course in courses %}<article class="course-admin-card">
+{% if course.thumbnail %}<img class="course-admin-thumb" src="{{ url_for('static', filename=course.thumbnail) }}" alt="{{ course.title }}">{% else %}<div class="course-admin-thumb course-thumb-empty">♫</div>{% endif %}
+<div class="course-admin-body"><div class="course-meta"><span>{{ course.category }}</span><span class="status {{ 'on' if course.is_published else 'off' }}">{{ 'Published' if course.is_published else 'Draft' }}</span></div>
+<h3>{{ course.title }}</h3><p>{{ course.description|truncate(125) or 'No course description yet.' }}</p>
+<div class="course-meta"><span>{{ course.level }}</span><span>{{ course.lesson_count }} lesson(s)</span><strong>{% if course.price_kobo > 0 %}₦{{ '{:,.2f}'.format(course.price_kobo / 100) }}{% else %}Free{% endif %}</strong></div>
+<div class="course-card-actions"><a class="admin-secondary" href="{{ url_for('edit_course', course_id=course.id) }}">Edit / lessons</a><form method="post" action="{{ url_for('delete_course', course_id=course.id) }}" onsubmit="return confirm('Delete this course and all its lessons? This cannot be undone.');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="admin-danger" type="submit">Delete</button></form></div></div></article>
+{% else %}<div class="empty-courses"><div>♫</div><h3>No courses yet</h3><p>Create your first course to start building the SMW Studio library.</p><a class="admin-primary" href="{{ url_for('create_course') }}">Create your first course</a></div>{% endfor %}
+</div></div>{% endblock %}

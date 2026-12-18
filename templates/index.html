@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a13">
+  <meta name="description" content="SMW Studio by Sampkal Music World — learn music, explore instruments and build your sound.">
+  <title>SMW Studio | Sampkal Music World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="music-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SMW Studio home">
+      <span class="brand-mark">SMW<span>♪</span></span>
+      <span class="brand-copy"><strong>SMW STUDIO</strong><small>SAM P KAL MUSIC WORLD</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#academy">Academy</a><a href="/courses">Courses</a><a href="#instruments">Instruments</a><a href="#how">How it works</a><a href="/admin/login">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch theme"><span class="theme-icon">☼</span><span class="theme-label">Light mode</span></button>
+      <a class="button button-small button-outline" href="/login">Sign in</a><a class="button button-small button-primary" href="/register">Join free</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR MUSIC JOURNEY STARTS HERE</div>
+        <h1>Find your sound.<br><span class="gradient-text">Play your world.</span></h1>
+        <p class="hero-text">A creative space to learn music from the ground up, explore instruments and turn curiosity into confidence — one note at a time.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#academy">Start learning <span>↗</span></a><a class="text-link" href="#instruments"><span class="play-circle">▶</span> Explore the studio</a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>♪</i><i>♫</i><i>♬</i></div><span><strong>Learn at your own rhythm</strong><small>Beginner-friendly lessons • Interactive practice</small></span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract music studio illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="sound-card card-back"><span class="mini-label">NOW PLAYING</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Discover your rhythm</small></div>
+        <div class="hero-disc"><div class="disc-inner"><span>SMW</span><b>♪</b><small>MAKE SOME<br>MUSIC</small></div></div>
+        <div class="floating-note note-one">♪</div><div class="floating-note note-two">♫</div><div class="floating-note note-three">♬</div>
+        <div class="sound-card card-front"><span class="pulse-icon">♫</span><div><strong>Your creative studio</strong><small>Ideas become music here.</small></div><span class="arrow-round">↗</span></div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap">
+      <div><strong>01</strong><span>Start with the basics</span></div><div><strong>∞</strong><span>Room to grow</span></div><div><strong>05+</strong><span>Instrument experiences planned</span></div><div><strong>100%</strong><span>Learn at your pace</span></div>
+    </section>
+
+    <section class="section-wrap content-section" id="academy">
+      <div class="section-heading"><div><div class="eyebrow">THE MUSIC ACADEMY</div><h2>Build your skills, <span class="gradient-text">note by note.</span></h2><p>Start with free beginner lessons. Unlock a full course whenever you're ready to go deeper.</p></div><a class="text-link desktop-link" href="/courses">Browse all courses ↗</a></div>
+      <div class="course-grid">
+        <article class="course-card"><div class="course-art art-theory"><span class="art-symbol">𝄞</span><span class="art-tag">FREE STARTER</span></div><div class="course-info"><div class="course-meta"><span>FOUNDATION</span><span>Beginner</span></div><h3>Music Theory Essentials</h3><p>Understand notes, rhythm, scales and the building blocks of music.</p><div class="course-bottom"><strong class="free-price">Free lessons</strong><span class="course-arrow">↗</span></div></div></article>
+        <article class="course-card"><div class="course-art art-piano"><span class="art-symbol">▥</span><span class="art-tag">BEGINNER</span></div><div class="course-info"><div class="course-meta"><span>KEYBOARD</span><span>Beginner</span></div><h3>Piano From Zero</h3><p>Meet the keys, find your notes and practise your first melodies.</p><div class="course-bottom"><strong>Course purchase</strong><span class="course-arrow">↗</span></div></div></article>
+        <article class="course-card"><div class="course-art art-rhythm"><span class="art-symbol">♬</span><span class="art-tag">COMING SOON</span></div><div class="course-info"><div class="course-meta"><span>RHYTHM</span><span>Beginner</span></div><h3>Rhythm & Drumming</h3><p>Learn timing, beats and the foundations of confident rhythm.</p><div class="course-bottom"><strong>Course purchase</strong><span class="course-arrow">↗</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="instrument-section" id="instruments">
+      <div class="section-wrap instrument-layout">
+        <div><div class="eyebrow">THE VIRTUAL STUDIO</div><h2>Don't just learn<br>about music. <span class="gradient-text">Play it.</span></h2><p>Explore interactive instrument experiences designed to respond to your clicks, keys and rhythm. Full instrument simulations are coming in a later build stage.</p><a class="button button-primary" href="#how">Explore the experience <span>↗</span></a></div>
+        <div class="instrument-tiles">
+          <div class="instrument-tile piano-tile"><span>01 / KEYS</span><b>Grand Piano</b><i>♬</i></div>
+          <div class="instrument-tile guitar-tile"><span>02 / STRINGS</span><b>Guitar</b><i>♩</i></div>
+          <div class="instrument-tile drums-tile"><span>03 / RHYTHM</span><b>Drum Kit</b><i>◉</i></div>
+          <div class="instrument-tile brass-tile"><span>04 / BRASS</span><b>Trumpet</b><i>♫</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap how-section" id="how">
+      <div class="section-heading centered"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Your next chapter <span class="gradient-text">starts with a note.</span></h2><p>Learn for free, choose a course and keep building your musical confidence.</p></div>
+      <div class="steps"><div class="step"><span>01</span><h3>Explore</h3><p>Discover beginner lessons and find the instrument that excites you.</p></div><div class="step"><span>02</span><h3>Learn</h3><p>Follow structured lessons, practise and check your understanding.</p></div><div class="step"><span>03</span><h3>Unlock</h3><p>Purchase individual courses when you're ready for the next level.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">SMW<span>♪</span></span><span class="brand-copy"><strong>SMW STUDIO</strong><small>SAM P KAL MUSIC WORLD</small></span></a><p>Learn. Play. Create. <span>© <span id="year"></span> Sampkal Music World</span></p></footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
